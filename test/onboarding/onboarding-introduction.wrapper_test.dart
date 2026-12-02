@@ -39,34 +39,11 @@ void main() {
   testWidgets("NiceOnboardingIntroductionSequence works in a flutter/material app", (tester) async {
     var finished = 0;
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: NiceOnboardingIntroductionSequence(
-            onNext: () => finished++,
-            sequenceConfiguration: NiceOnboardingIntroductionSequenceConfiguration(
-              skip: "Skip",
-              next: "Next",
-              done: "Done",
-              footerConfig: NiceOnboardingIntroductionSequenceFooterConfig(
-                buttonStyle: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-                nextButtonStyle: const ButtonStyle(foregroundColor: WidgetStatePropertyAll(Colors.green)),
-              ),
-              configurations: const [
-                NiceOnboardingIntroductionConfiguration(
-                  title: Text("Title 1"),
-                  imageUrl: "",
-                  imageWidget: SizedBox(),
-                  paragraph: "Page 1",
-                ),
-                NiceOnboardingIntroductionConfiguration(
-                  title: Text("Title 2"),
-                  imageUrl: "",
-                  imageWidget: SizedBox(),
-                  paragraph: "Page 2",
-                ),
-              ],
-            ),
-          ),
+      _sequence(
+        onNext: () => finished++,
+        footerConfig: NiceOnboardingIntroductionSequenceFooterConfig(
+          buttonStyle: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+          nextButtonStyle: const ButtonStyle(foregroundColor: WidgetStatePropertyAll(Colors.green)),
         ),
       ),
     );
@@ -81,4 +58,53 @@ void main() {
     await tester.pumpAndSettle();
     expect(finished, 1);
   });
+
+  testWidgets("NiceOnboardingIntroductionSequence uses the app's theme", (tester) async {
+    final theme = ThemeData(fontFamily: "AppFont", colorScheme: ColorScheme.fromSeed(seedColor: Colors.green));
+    await tester.pumpWidget(_sequence(theme: theme));
+    await tester.pumpAndSettle();
+
+    for (final text in ["Title 1", "Page 1", "Skip", "Next"]) {
+      expect(_renderedStyle(tester, text)?.fontFamily, "AppFont", reason: text);
+    }
+    expect(_renderedStyle(tester, "Page 1")?.color, theme.colorScheme.onSurface);
+  });
+}
+
+Widget _sequence({ThemeData? theme, VoidCallback? onNext, NiceOnboardingIntroductionSequenceFooterConfig? footerConfig}) {
+  return MaterialApp(
+    theme: theme,
+    home: Scaffold(
+      body: NiceOnboardingIntroductionSequence(
+        onNext: onNext ?? () {},
+        sequenceConfiguration: NiceOnboardingIntroductionSequenceConfiguration(
+          skip: "Skip",
+          next: "Next",
+          done: "Done",
+          footerConfig: footerConfig ?? const NiceOnboardingIntroductionSequenceFooterConfig(),
+          configurations: const [
+            NiceOnboardingIntroductionConfiguration(
+              title: Text("Title 1"),
+              imageUrl: "",
+              imageWidget: SizedBox(),
+              paragraph: "Page 1",
+            ),
+            NiceOnboardingIntroductionConfiguration(
+              title: Text("Title 2"),
+              imageUrl: "",
+              imageWidget: SizedBox(),
+              paragraph: "Page 2",
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+TextStyle? _renderedStyle(WidgetTester tester, String text) {
+  final richText = tester.widget<RichText>(
+    find.descendant(of: find.text(text), matching: find.byType(RichText)).first,
+  );
+  return richText.text.style;
 }

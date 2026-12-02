@@ -4,6 +4,8 @@ import "package:introduction_screen/introduction_screen.dart";
 import "package:nice_flutter_kit/nice_flutter_kit.dart";
 import "package:path/path.dart";
 
+import "package:nice_flutter_kit/src/onboarding/introduction/material-ui-button-style.adapter.dart";
+
 class NiceOnboardingIntroductionSequence extends StatelessWidget {
   final NiceOnboardingIntroductionSequenceConfiguration sequenceConfiguration;
   final VoidCallback onNext;
@@ -22,10 +24,10 @@ class NiceOnboardingIntroductionSequence extends StatelessWidget {
       dotsFlex: sequenceConfiguration.footerConfig.dotsFlex,
       nextFlex: sequenceConfiguration.footerConfig.nextFlex,
       skipOrBackFlex: sequenceConfiguration.footerConfig.skipOrBackFlex,
-      nextStyle: sequenceConfiguration.footerConfig.nextButtonStyle,
-      skipStyle: sequenceConfiguration.footerConfig.skipButtonStyle,
-      doneStyle: sequenceConfiguration.footerConfig.doneButtonStyle,
-      baseBtnStyle: sequenceConfiguration.footerConfig.buttonStyle,
+      nextStyle: sequenceConfiguration.footerConfig.nextButtonStyle?.toMaterialUi(),
+      skipStyle: sequenceConfiguration.footerConfig.skipButtonStyle?.toMaterialUi(),
+      doneStyle: sequenceConfiguration.footerConfig.doneButtonStyle?.toMaterialUi(),
+      baseBtnStyle: sequenceConfiguration.footerConfig.buttonStyle.toMaterialUi(),
       controlsPadding: sequenceConfiguration.footerConfig.controlsPadding,
       dotsDecorator: sequenceConfiguration.footerConfig.dotsDecorator != null
           ? sequenceConfiguration.footerConfig.dotsDecorator!

@@ -1,13 +1,14 @@
 import "package:flutter/material.dart" as fm;
 import "package:flutter/widgets.dart";
 import "package:material_ui/material_ui.dart" as mui;
+import "package:nice_flutter_kit/src/onboarding/introduction/material-ui-button-style.adapter.dart";
 
 /// `introduction_screen` 5+ is built on the standalone `material_ui` package,
 /// which reads its own [mui.Theme] and [mui.MaterialLocalizations], not the
 /// ones an app configures through `package:flutter/material.dart`.
 ///
 /// Without this bridge, the introduction screen falls back to the default
-/// Material theme (Roboto, default colors). It rebuilds a [mui.Theme] from the
+/// Material theme (Roboto, default colors, default TextButton sizes). It rebuilds a [mui.Theme] from the
 /// app's Flutter theme, and makes sure `material_ui` localizations are
 /// available for the current locale.
 class NiceMaterialUiThemeBridge extends StatelessWidget {
@@ -44,6 +45,10 @@ class NiceMaterialUiThemeBridge extends StatelessWidget {
       ),
       materialTapTargetSize: mui.MaterialTapTargetSize.values.byName(theme.materialTapTargetSize.name),
       platform: theme.platform,
+      splashFactory: NiceMaterialUiButtonStyleAdapter.splashFactoryToMaterialUi(theme.splashFactory),
+      // introduction_screen builds its buttons with material_ui's TextButton,
+      // which only reads material_ui's TextButtonTheme.
+      textButtonTheme: mui.TextButtonThemeData(style: theme.textButtonTheme.style?.toMaterialUi()),
     );
   }
 

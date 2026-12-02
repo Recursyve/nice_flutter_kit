@@ -69,6 +69,41 @@ void main() {
     }
     expect(_renderedStyle(tester, "Page 1")?.color, theme.colorScheme.onSurface);
   });
+
+  testWidgets("NiceOnboardingIntroductionSequence applies the app's TextButtonTheme", (tester) async {
+    tester.view.physicalSize = const Size(402 * 3, 874 * 3);
+    tester.view.devicePixelRatio = 3;
+    tester.view.padding = const FakeViewPadding(bottom: 34 * 3);
+    addTearDown(tester.view.reset);
+
+    const buttonTextStyle = TextStyle(fontSize: 15, letterSpacing: 0.3);
+    final theme = ThemeData(
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(0, 48),
+          maximumSize: const Size(double.infinity, 48),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 32),
+          textStyle: buttonTextStyle,
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      _sequence(
+        theme: theme,
+        footerConfig: NiceOnboardingIntroductionSequenceFooterConfig(
+          dotsFlex: 2,
+          buttonStyle: TextButton.styleFrom(padding: EdgeInsets.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Reference values measured with introduction_screen 4 (built on flutter/material).
+    final skipButton = find.ancestor(of: find.text("Skip"), matching: find.byType(mui.TextButton));
+    expect(tester.getRect(skipButton), const Rect.fromLTRB(16, 810, 108.5, 858));
+    expect(tester.getRect(find.text("Skip")), rectMoreOrLessEquals(const Rect.fromLTRB(29.7, 826, 94.8, 842), epsilon: 0.1));
+    expect(_renderedStyle(tester, "Skip")?.letterSpacing, buttonTextStyle.letterSpacing);
+  });
 }
 
 Widget _sequence({ThemeData? theme, VoidCallback? onNext, NiceOnboardingIntroductionSequenceFooterConfig? footerConfig}) {

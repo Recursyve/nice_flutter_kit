@@ -33,7 +33,7 @@ extension NiceMaterialUiButtonStyleAdapter on fm.ButtonStyle {
       animationDuration: animationDuration,
       enableFeedback: enableFeedback,
       alignment: alignment,
-      splashFactory: _splashFactory(splashFactory),
+      splashFactory: NiceMaterialUiButtonStyleAdapter.splashFactoryToMaterialUi(splashFactory),
       backgroundBuilder: backgroundBuilder,
       foregroundBuilder: foregroundBuilder,
     );
@@ -42,7 +42,7 @@ extension NiceMaterialUiButtonStyleAdapter on fm.ButtonStyle {
   /// Flutter's built-in splash factories are mapped to their `material_ui`
   /// equivalents. A custom factory can't be converted and falls back to the
   /// theme's default.
-  static mui.InteractiveInkFeatureFactory? _splashFactory(fm.InteractiveInkFeatureFactory? factory) {
+  static mui.InteractiveInkFeatureFactory? splashFactoryToMaterialUi(fm.InteractiveInkFeatureFactory? factory) {
     if (factory == null) {
       return null;
     }

@@ -1,3 +1,20 @@
+### 3.4.0
+
+* Update `flutter_keyboard_visibility` to `^7.0.0` (current Android Gradle toolchain, Swift Package Manager support).
+* Update `introduction_screen` to `^5.0.1`, the only version compatible with `flutter_keyboard_visibility` 7.
+  * `introduction_screen` 5 is built on the standalone `material_ui` package. The onboarding configuration still takes
+    Flutter's `ButtonStyle` and converts it internally. A custom `splashFactory` falls back to the theme's default.
+  * The introduction screen gets a `material_ui` theme built from the app's Flutter theme (fonts, colors,
+    `TextButtonTheme`) and
+    `material_ui` localizations, so it keeps looking like the rest of the app.
+  * `PageDecoration` and `DotsDecorator` keep the same API, but apps that import `introduction_screen` directly must
+    move to `^5.0.1` too.
+* Minimum SDK is now Dart 3.12 and Flutter 3.44 (required by `introduction_screen` 5).
+
+### 3.3.0
+
+* Update dependencies for Flutter 3.41 (`reactive_forms` 18, `permission_handler` 12, `geolocator` 14, `introduction_screen` 4).
+
 ### 3.2.1
 
 * Added imageBuilder parameter for the onboarding's welcome configuration.
